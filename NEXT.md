@@ -1,4 +1,47 @@
-# Next — Rollup after Phase 4
+# Next — Rollup
+
+## 2026-12-03: pre-live portfolio pack (scheduled run, branch `portfolio-pack/2026-12-03`, docs only)
+
+Written 2026-12-03 by an unattended Claude run from Shane's Dec 2–9 plan. Rollup is **not deployed**; nothing here
+changes code, tests, fixtures, config, dependencies or CI.
+
+**Pack contents** (each describes `main` at `1b8ecd6`):
+- `docs/DEMO.md`: At a glance block, then 13 stops for `make ui` on the recorded model, each with the test that checks it.
+- `docs/BRIEF.md`: exec brief for a non-technical hiring lead; decisions cited by D-number; cost; what's next.
+- `docs/LINKEDIN_DRAFTS.md`: two drafts, on D-31 (no retry loop) and D-34 (separate refusal set). Drafted, unposted.
+- `docs/COST.md`: measured figures (CI time, query time from the committed run file, sandbox test timings), code
+  limits, and "not measured" for model and hosting cost.
+- `docs/RELEASE_NOTES.md`: "Not deployed" entries for PRs #1–#3 and #5–#10, checked with `gh api` and `git merge-base`.
+- DECISIONS D-63 to D-67.
+
+**Claims checked:** every merge commit, date and base via `gh api …/pulls/<n>` and `git merge-base --is-ancestor`; stops
+1–11 requested over HTTP against a running `make ui` (curl, no browser) and the quoted text found; one independent
+fact-checking agent read only the five docs and the repo: about 140 claims held, 0 wrong, 9 imprecise or unverifiable,
+all fixed or clarified on the branch (RU-03 question restatements, D-38; 34 not 48 questions with a query time;
+client-library retries not checked; `--host` adds a host; README live-run label history; artboard count; a11y needs
+Playwright; property-test wording; "tests ran green" now backed by the PR).
+
+**Gate (this run, cloud sandbox, Python 3.13 venv, `pip install -e '.[dev]'`):** `make lint` 0; `make typecheck` 0
+(39 files); `make test` 0 (340 passed); `make build` 0 (dbt PASS=235); `make test-warehouse` 0 (144 passed);
+`make eval` 0 (27/40, 7/8, invariant failures 0, DB unchanged); `make docs` 0; `make test-mutation` 0 (4 passed).
+`make a11y` not run (needs a local browser; D-56).
+
+**Not verified:**
+- Nobody has clicked the stops in a browser; Shane has not clicked through any.
+- The owner's live-run figures (39/40, 8/8) are quoted from PR #5; no run file is committed.
+- Live cost per question: no token counts exist. Whether the Anthropic client retries failed requests was not checked.
+- Finding left open (D-67): README's Results paragraph says "The equivalence score is what catches it" about the churn
+  case; it is the refusal-set score (D-34). Not edited here (outside the pack's files).
+
+**You:**
+1. You: click through `docs/DEMO.md` (`pip install -e '.[dev]' && make build && make ui`), stop by stop.
+2. You: read `docs/BRIEF.md` as a hiring lead would; cut anything that reads as a claim you would not make.
+3. You: edit the two drafts in `docs/LINKEDIN_DRAFTS.md` in your own voice; fill or cut the bracketed lines.
+4. You: decide whether to fix README's churn sentence (D-67), and review/merge the draft PR.
+
+---
+
+## Rollup after Phase 4
 
 Written 2026-11-18 by an unattended Claude run. PR #6 "Rollup Phase 4: query UI, charts, README case study" was
 approved by Shane and **merged into `main` on 2026-11-18** (merge commit 1b9b11e).
